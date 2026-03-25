@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Confluence Diagram Editor",
+  "version": "3.0.0",
+  "description": "Confluence 편집 페이지에서 Alt+D로 draw.io 에디터를 바로 엽니다.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "clipboardWrite",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://*.atlassian.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.atlassian.net/wiki/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "다이어그램 편집기 열기"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["editor.html", "editor.js"],
+      "matches": ["https://*.atlassian.net/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; frame-src https://embed.diagrams.net;"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

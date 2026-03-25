@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>다이어그램 편집기</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #fff; }
+    #drawio { width: 100%; height: 100%; border: none; display: block; }
+  </style>
+</head>
+<body>
+  <iframe
+    id="drawio"
+    src="https://embed.diagrams.net/?embed=1&proto=json&spin=1&ui=kennedy&lang=ko&saveAndExit=1&noExitBtn=0"
+  ></iframe>
+  <script src="editor.js"></script>
+</body>
+</html>
